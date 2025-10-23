@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RASANTA - Risol Jasuke Lezat dan Gurih</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #fffaf2;
+      color: #333;
+    }
+    header {
+      background-color: #d32f2f;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: linear-gradient(to bottom right, #ff9800, #ffc107);
+      color: white;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero a {
+      background-color: #d32f2f;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .hero a:hover {
+      background-color: #b71c1c;
+    }
+    .section {
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    .menu-item {
+      background-color: #fff;
+      margin: 1rem auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 400px;
+      padding: 1rem;
+      transition: transform 0.3s;
+    }
+    .menu-item:hover {
+      transform: scale(1.03);
+    }
+    .menu-item img {
+      width: 100%;
+      border-radius: 12px;
+    }
+    .menu-item h3 {
+      margin-top: 1rem;
+      color: #d32f2f;
+    }
+    .menu-item p {
+      margin: 0.5rem 0;
+    }
+    .menu-item a {
+      background-color: #ff9800;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+    #map {
+      width: 100%;
+      height: 400px;
+      margin-top: 2rem;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    footer {
+      text-align: center;
+      background-color: #d32f2f;
+      color: white;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RASANTA</h1>
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#menu">Menu</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="beranda">
+    <h1>Rasakan Sensasi Lezatnya Risol Jasuke!</h1>
+    <p>Lezat, Gurih, dan Bikin Nagih — Camilan Favorit Semua Kalangan.</p>
+    <a href="https://wa.me/6281224208434" target="_blank">Pesan Sekarang via WhatsApp</a>
+  </section>
+
+  <section class="section" id="menu">
+    <h2>Menu Unggulan Kami</h2>
+    <div class="menu-item">
+      <img src="https://i.imgur.com/qfWv0zY.png" alt="Risol Jasuke">
+      <h3>Risol Jasuke</h3>
+      <p>Perpaduan jagung manis, susu, dan keju dalam balutan kulit risol yang renyah.</p>
+      <p><strong>Harga: Rp15.000 / porsi</strong></p>
+      <a href="https://wa.me/6281224208434" target="_blank">Pesan Sekarang</a>
+    </div>
+  </section>
+
+  <section class="section" id="tentang">
+    <h2>Tentang RASANTA</h2>
+    <p>RASANTA adalah brand kuliner lokal yang menghadirkan cita rasa khas Indonesia dalam bentuk risol isi jasuke (jagung, susu, keju). Kami berkomitmen menyajikan camilan lezat dengan bahan berkualitas tinggi dan rasa yang menggugah selera.</p>
+  </section>
+
+  <section class="section" id="lokasi">
+    <h2>Lokasi Kami</h2>
+    <p>Temukan lokasi terdekat dan pesan Risol Jasuke favoritmu sekarang!</p>
+    <div id="map"></div>
+    <a href="https://www.google.com/maps" target="_blank" style="display:inline-block;margin-top:1rem;background-color:#ff9800;color:white;padding:0.8rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:600;">Lihat Rute ke Toko</a>
+  </section>
+
+  <section class="section" id="kontak">
+    <h2>Hubungi Kami</h2>
+    <p>WhatsApp: <a href="https://wa.me/6281224208434" target="_blank">081224208434</a></p>
+    <p>Instagram: <a href="https://instagram.com/RASANTA.id" target="_blank">@RASANTA.id</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 RASANTA. Semua Hak Dilindungi.</p>
+  </footer>
+
+  <script>
+    function initMap() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function (position) {
+          var userLocation = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          };
+          var map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 15,
+            center: userLocation
+          });
+          new google.maps.Marker({
+            position: userLocation,
+            map: map,
+            title: 'Lokasi Kamu'
+          });
+        }, function () {
+          alert('Gagal mendeteksi lokasi. Silakan aktifkan GPS.');
+        });
+      } else {
+        alert('Browser tidak mendukung geolokasi.');
+      }
+    }
+  </script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+</body>
+</html>
